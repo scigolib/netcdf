@@ -32,6 +32,7 @@ case netcdf.FormatHDF5:
 ```bash
 go build ./...
 go test ./...
+go test -tags oracle -run TestOracle -v ./...  # differential check against netCDF-C's ncgen/ncdump/nccopy
 go test -race ./...        # needs cgo: Linux, macOS, or WSL on Windows
 gofmt -l .                 # must print nothing
 golangci-lint run          # must report 0 issues
@@ -41,13 +42,14 @@ golangci-lint run          # must report 0 issues
 
 ```
 netcdf/
-├── doc.go       package overview, format specifications, status
-├── format.go    Format + DetectFormat: magic and version byte, HDF5 signature
-└── internal/    (to come) classic reader/writer, NetCDF-4 conventions on scigolib/hdf5
+├── doc.go, format.go   package overview, Format + DetectFormat
+├── *.go                public API: File/Variable, Schema/Writer, codec, errors
+└── internal/cdf/       classic CDF-1/2/5 reader and writer: header, layout, hyperslabs
 ```
 
-Planned boundaries: the classic parser works on `io.ReaderAt` with an explicit big-endian
-order; NetCDF-4 delegates to `scigolib/hdf5`; the public API is format-agnostic.
+Boundaries: the classic parser (`internal/cdf`) works on `io.ReaderAt` with an explicit
+big-endian order; NetCDF-4 will live in `internal/nc4` on `scigolib/hdf5`; the public API is
+format-agnostic.
 
 ## Rules for agents
 

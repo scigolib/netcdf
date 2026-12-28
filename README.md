@@ -22,9 +22,9 @@ go get github.com/scigolib/netcdf
 Requires Go 1.27 or newer. We support only Go releases that still receive security fixes
 (1.26 and 1.27 today). The floor also matches scigolib/hdf5, the foundation NetCDF-4 builds
 on: a module's go line must be at least its dependencies'. Go 1.27 additionally enables
-generic methods, which let one type-safe method replace a family of per-type methods; this
-library keeps its typed helpers as generic functions and does not adopt them, though a
-generic method would be added where it collapses a real family.
+generic methods; this library adopts them where they replace a real family — the typed
+data-path methods (`Read[T]`, `ReadSlice[T]`, `Write[T]` and `WriteSlice[T]`) replace the
+former `any`-based methods.
 
 ## Quick start
 
@@ -106,8 +106,9 @@ Attribute values are Go slices whose netCDF type is inferred (`string`/`[]byte` 
 for the ambiguous cases (ubyte vs char, uint vs int). `Create` validates the whole schema before
 touching the file; a schema error is reported before anything is written. The output is
 byte-identical to netCDF-C's `ncgen` for the same model and format (the fixtures in `testdata/`
-are the proof). `ncdump` and `nccopy` read it too — checked by hand against netCDF-C 4.10.1 on
-2026-11-14; automated differential runs against the C tools are planned.
+are the proof), and `ncdump` and `nccopy` read it too. A differential harness (`go test -tags
+oracle`) runs the C tools over a corpus of netCDF-C test-suite models on every push, checking
+both our reader and our writer against them.
 
 ## Formats
 
