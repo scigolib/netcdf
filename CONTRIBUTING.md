@@ -4,7 +4,7 @@ Thank you for your interest in contributing to scigolib/netcdf!
 
 ## Prerequisites
 
-- **Go 1.25+** ([download](https://go.dev/dl/))
+- **Go 1.27 or newer** (the `go` line of `go.mod`; [download](https://go.dev/dl/))
 - Optional, for interop checks: the netCDF C tools (`ncgen`, `ncdump`, `nccopy`) and Python
   with `h5py`
 
@@ -54,6 +54,12 @@ The race detector needs cgo: `go test -race ./...` runs on Linux, macOS, or in W
    ```
 4. Open the pull request against `main`. The `Required checks` gate must be green, and every
    pull request needs one approving review from someone other than its author.
+
+Contributors do not edit `CHANGELOG.md`. For a change users can notice, the maintainers write the
+`[Unreleased]` entry — at merge or in the release preparation — crediting the author
+(`(#N, by @login)`); the pull request description carries the summary the entry is written from.
+One writer keeps the file in one voice, and two open pull requests never collide in the same
+`[Unreleased]` section.
 
 ## Reporting Bugs
 
